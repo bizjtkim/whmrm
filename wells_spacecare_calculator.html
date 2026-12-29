@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>웰스 공간케어 요금 안내</title>
+<style>
+:root{--green:#267c68;--deep:#155b4b;--mint:#e9f4f0;--ink:#25332f;--muted:#73817c;--line:#dce6e2;--bg:#f5f8f6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:"Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink)}
+header{background:#fff;border-bottom:1px solid var(--line)}.head{max-width:1050px;margin:auto;padding:20px 24px;display:flex;align-items:center;gap:12px}.brand{font-size:25px;font-weight:800;letter-spacing:1px;color:var(--deep)}.brand span{font-size:12px;display:block;letter-spacing:2px;color:#7a8983;font-weight:500}.sep{height:30px;border-left:1px solid var(--line)}.head-title{font-weight:650;font-size:16px}
+main{max-width:960px;margin:46px auto;padding:0 20px}.intro{margin-bottom:25px}.eyebrow{font-size:12px;letter-spacing:1.5px;font-weight:700;color:var(--green)}h1{font-size:30px;margin:8px 0}.intro p{color:var(--muted);margin:0;font-size:14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 8px 28px #173f3010}.steps{display:flex;flex-direction:column;gap:12px}.choice-row{display:grid;grid-template-columns:1fr 1fr 110px 42px;gap:12px;align-items:end;padding:14px;background:#f8fbf9;border:1px solid var(--line);border-radius:10px}.choice-row .field{min-width:0}.choice-row label{font-size:13px}.count-input{width:100%;padding:14px 10px;border:1px solid #cad8d2;border-radius:9px;font:inherit;color:var(--ink)}.remove{height:48px;border:1px solid #d6dfdb;background:#fff;color:#6b7b74;border-radius:8px;font-size:20px;cursor:pointer}.add{margin-top:12px;border:1px dashed #9dbdb2;background:#f7fbf9;color:var(--deep);border-radius:8px;padding:10px 15px;font:inherit;font-weight:700;cursor:pointer}.field label{display:block;font-size:14px;font-weight:700;margin-bottom:9px}.field small{color:var(--muted);font-weight:400}.select-wrap{position:relative}.select-wrap:after{content:'⌄';position:absolute;right:16px;top:11px;color:var(--green);font-size:20px;pointer-events:none}select{appearance:none;width:100%;padding:14px 42px 14px 15px;border:1px solid #cad8d2;border-radius:9px;background:#fff;font:inherit;color:var(--ink);cursor:pointer}select:focus{outline:2px solid #8cc7b7;border-color:var(--green)}
+.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}.btn{border-radius:8px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer}.reset{border:1px solid #cbd7d2;background:white;color:#52645d}.confirm{border:1px solid var(--green);background:var(--green);color:#fff}.confirm:hover{background:var(--deep)}.reset:hover{background:#f4f7f5}
+.result{margin-top:20px;display:none}.result.show{display:block}.result-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}.result h2{font-size:18px;margin:0}.badge{font-size:12px;color:var(--deep);background:var(--mint);padding:6px 10px;border-radius:99px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;min-width:550px}th,td{padding:13px 14px;text-align:right;border-bottom:1px solid var(--line);font-size:14px}th{background:#f1f7f4;color:#53665e;font-size:12px;font-weight:700}th:first-child,td:first-child{text-align:left}tbody tr:last-child td{border-bottom:0}.total-row td{background:#f8fbf9;font-weight:800;color:var(--deep)}.summary{margin-top:13px;background:var(--mint);border-radius:10px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center}.summary strong{font-size:13px;color:#4e6960}.summary b{font-size:23px;color:var(--deep)}.note{font-size:12px;color:var(--muted);margin:12px 2px 0;line-height:1.6}footer{text-align:center;color:#98a59f;font-size:11px;margin:24px}
+@media(max-width:600px){main{margin:28px auto;padding:0 14px}.head{padding:16px}.panel{padding:20px 16px}.choice-row{grid-template-columns:1fr 1fr 75px 38px;gap:7px;padding:10px}.choice-row .field label{font-size:11px}.choice-row select,.count-input{padding:12px 8px;font-size:13px}.remove{height:43px}h1{font-size:24px}.summary{align-items:flex-start;gap:6px;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="brand">WELLS<span>웰스 공간케어</span></div><div class="sep"></div><div class="head-title">상품 요금 계산</div></div></header>
+<main>
+<section class="intro"><div class="eyebrow">SPACE CARE · PRICE GUIDE</div><h1>공간케어 요금 안내</h1><p>상품과 이용 방식을 선택하면 월 납입료와 총 금액을 확인할 수 있습니다.</p></section>
+<section class="panel" aria-label="상품 선택 및 요금 계산">
+<div class="steps" id="choices"></div>
+<button class="add" id="add" type="button">＋ 상품 선택 추가</button>
+<div class="actions"><button class="btn reset" id="reset" type="button">재설정</button><button class="btn confirm" id="confirm" type="button">확인</button></div>
+<div class="result" id="result" aria-live="polite">
+<div class="result-head"><h2>선택 상품 금액</h2><span class="badge" id="chosen"></span></div>
+<div class="table-wrap"><table><thead><tr><th>상품</th><th>멤버십 월 납입료</th><th>멤버십 1년 총 납입액</th><th>일시불 총액</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="summary"><strong>선택 상품 기준 전체 합계</strong><b id="sum">0원</b></div>
+<p class="note">전체 합계는 선택하신 이용 방식의 금액입니다. 멤버십은 월 납입료 × 12개월로 계산합니다.</p>
+</div></section><footer>WELLS SPACE CARE</footer>
+</main>
+<script>
+const prices={basic:{name:'도기 / 거울 / 세면대',once:33000,monthly:5000},shower:{name:'샤워부스',once:48000,monthly:7300}};
+const choices=document.querySelector('#choices'), result=document.querySelector('#result'), won=n=>new Intl.NumberFormat('ko-KR').format(n)+'원';
+function addChoice(){const i=choices.children.length+1,row=document.createElement('div');row.className='choice-row';row.innerHTML=`<div class="field"><label>상품 선택</label><div class="select-wrap"><select class="product"><option value="basic">도기 / 거울 / 세면대</option><option value="shower">샤워부스</option></select></div></div><div class="field"><label>이용 방식 선택</label><div class="select-wrap"><select class="type"><option value="membership">멤버십</option><option value="once">일시불</option></select></div></div><div class="field"><label>개수</label><input class="count-input" type="number" min="1" step="1" value="1" aria-label="개수"></div><button class="remove" type="button" aria-label="선택 삭제">×</button>`;row.querySelector('.remove').onclick=()=>{row.remove();renumber()};choices.append(row);renumber()}
+function renumber(){[...choices.children].forEach((r,i)=>r.querySelectorAll('label').forEach(l=>l.textContent=(i+1)+'번 '+l.textContent))}
+addChoice();document.querySelector('#add').onclick=addChoice;
+document.querySelector('#confirm').onclick=()=>{let rows='',sum=0;[...choices.children].forEach(row=>{const p=prices[row.querySelector('.product').value],t=row.querySelector('.type').value,n=Math.max(1,parseInt(row.querySelector('.count-input').value)||1),annual=p.monthly*12*n,monthly=p.monthly*n,once=p.once*n,amount=t==='membership'?annual:once;sum+=amount;rows+=`<tr><td>${p.name} × ${n} · ${t==='membership'?'멤버십':'일시불'}</td><td>${t==='membership'?won(monthly):'—'}</td><td>${t==='membership'?won(annual):'—'}</td><td>${t==='once'?won(once):'—'}</td></tr>`});document.querySelector('#rows').innerHTML=rows+`<tr class="total-row"><td>전체 합계</td><td>—</td><td>—</td><td>${won(sum)}</td></tr>`;document.querySelector('#sum').textContent=won(sum);result.classList.add('show');result.scrollIntoView({behavior:'smooth',block:'nearest'})};
+document.querySelector('#reset').onclick=()=>{choices.innerHTML='';addChoice();result.classList.remove('show')};
+</script>
+</body></html>
